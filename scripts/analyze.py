@@ -114,7 +114,7 @@ if __name__ == "__main__":
     result = run_ai_debate(raw_data)
     result["updated_at"] = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
 
-    with open("data/predictions.json", "w", encoding="utf-8") as f:
+    with open("predictions.json", "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
     print("Successfully generated AI debate predictions.")
 
