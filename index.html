@@ -1,3 +1,15 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Match Room</title><style>body{background:#101827;color:#eff5ff;font:16px system-ui;margin:30px auto;max-width:850px;padding:0 16px}article{background:#1c2b42;margin:9px 0;padding:13px;border-radius:10px}small,#status{color:#c8d6e9}input,button{font:inherit;padding:9px;border-radius:8px;margin:5px 0}button{background:#8ce7c2;border:0;cursor:pointer}label{display:block}</style><h1>Match Room · eAdriaticLeague</h1><p id="status" role="status">Loading the latest archive…</p><h2>12 picks · either team wins</h2><p>Unscored does not mean upcoming. Verify kickoff and market availability separately. Rankings use prior league round dates only and are not calibrated probabilities.</p><section id="picks"></section><h2>Historical results</h2><label>Filter by player or team <input id="query" type="search"></label><label>Round date <input id="date" type="date"></label><p id="count"></p><section id="results"></section><button id="more">Show more</button><script>
-const $=x=>document.getElementById(x);let data,limit=40;function card(root,title,detail){const a=document.createElement('article'),b=document.createElement('strong'),c=document.createElement('small');b.textContent=title;c.textContent=detail;a.append(b,document.createElement('br'),c);root.append(a)}function render(){const q=$('query').value.trim().toLowerCase(),d=$('date').value;const rows=Object.values(data.rows).filter(r=>r.score&&(!d||r.day===d)&&`${r.home} ${r.away}`.toLowerCase().includes(q)).sort((a,b)=>(b.day+b.time).localeCompare(a.day+a.time));$('results').replaceChildren();$('count').textContent=`Showing ${Math.min(limit,rows.length)} of ${rows.length} completed matches`;for(const r of rows.slice(0,limit))card($('results'),`${r.home} ${r.score.join('–')} ${r.away}`,`${r.day} · ${r.time} site time · ${r.round}`);$('more').hidden=rows.length<=limit}fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{data=d;const t=d.backtest;$('status').textContent=`Last successful check: ${new Date(d.updated).toLocaleString()}. `+(t.matches?`Walk-forward test: ${t.matches} games · Brier ${t.brier} vs. ${t.baseline} league baseline (lower is better).`:'Not enough prior-day data for a walk-forward test yet.');for(const w of d.warnings)card($('picks'),'Archive warning',w);for(const [i,r] of d.picks.entries())card($('picks'),`${i+1}. ${r.home} vs. ${r.away}`,`${r.day} · ${r.time} site time · player samples ${r.samples.join('/')} · H2H draws ${r.h2h_draws}/${r.h2h_games}`);if(!d.picks.length)card($('picks'),'No eligible unscored fixtures','Both players need at least five results from prior round dates.');render()}).catch(()=>$('status').textContent='No successful refresh yet. Check the Refresh Match Room workflow in GitHub Actions.');for(const id of ['query','date'])$(id).oninput=()=>{limit=40;if(data)render()};$('more').onclick=()=>{limit+=40;if(data)render()};
-</script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Match Room • eAdriatic League AI Consensus</title>
+  <style>
+    body { background: #0b1619; color: #f0f4f5; font-family: system-ui, sans-serif; margin: 0; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>eAdriatic League AI Consensus</h1>
+</body>
+</html>
+
