@@ -1,0 +1,2 @@
+# Optional: paste full public eAdriaticLeague historical-results URLs, one per line.
+# Only pages using the Match Hub fixture layout are supported by the collector.
